@@ -27,6 +27,7 @@ mac: $(SRC_FILES)
 	strip mdiga mdigx
 	lipo -create -output mdig mdigx mdiga
 	rm -f mdigx mdiga
+	codesign --force --sign - mdig
 
 win: $(SRC_FILES)
 	$(CC) -s $(CFLAGS) $(CFLAGS_WIN) -o mdig $(SRC_FILES) $(LIBS_WIN) $(LDFLAGS)

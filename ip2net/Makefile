@@ -25,6 +25,7 @@ mac: $(SRC_FILES)
 	strip ip2neta ip2netx
 	lipo -create -output ip2net ip2netx ip2neta
 	rm -f ip2netx ip2neta
+	codesign --force --sign - ip2net
 
 win: $(SRC_FILES)
 	$(CC) -s $(CFLAGS) $(CFLAGS_WIN) -o ip2net $(SRC_FILES) $(LIBS_WIN) $(LDFLAGS)

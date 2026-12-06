@@ -34,6 +34,7 @@ mac: $(SRC_FILES)
 	strip tpwsa tpwsx
 	lipo -create -output tpws tpwsx tpwsa
 	rm -f tpwsx tpwsa
+	codesign --force --sign - tpws
 
 clean:
 	rm -f tpws *.o
